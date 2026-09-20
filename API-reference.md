@@ -1,4 +1,4 @@
-## Public API
+## C++ API
 The BBTemp class exposes a few simple methods detailed below.<br>
 
 This is the entire class definition for BBtemp:<br>
@@ -68,3 +68,12 @@ Stop sample collection and put the sensor into a lower power or sleep mode (BBT_
 <br>
 **getSample()**<br>
 Retrieve the sample data and copy it into the files of the BBT_SAMPLE structure. This will not only read the data from the I2C sensor, but convert the raw sensor values into degrees celsius, humidity in percent and pressure in hPa.<br>
+
+## Getting Started
+The logic flow for using bb_temperature in your projects goes like this:
+
+- Verify your sensor's I2C connections (GPIO numbers on Arduino/ESP-IDF, bus number on Linux)
+- Use the init() method to initialize the I2C bus and search for compatible devices
+- If a supported device is found, use the start() method to wake it from sleep/suspend
+- Use the getSample() method to read samples from the sensor. All supported samples will be read each time (e.g. Temperature plus humidity)
+- N.B. Temperature samples are reported as Celsius times 10 to eliminate the need for floating point math on very constrained devices.
